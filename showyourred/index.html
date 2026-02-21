@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#ShowYourRed | Blood Awareness Week</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet">
+
+    <!-- GSAP / ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Texture & Atmospherics -->
+    <div class="noise-overlay"></div>
+    <div class="grid-lines"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="brand">BSV</div>
+        <div class="nav-links">
+            <a href="#about" class="nav-btn">About</a>
+            <a href="#compatibility" class="nav-btn">Compatibility</a>
+            <a href="#doctors" class="nav-btn">Doctors</a>
+            <a href="#social" class="nav-btn clip-button">#ShowYourRed</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero"
+            style="min-height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <div class="ambient-glow"></div>
+            <div class="hero-bg-parallax"></div>
+
+            <div class="hero-content"
+                style="position: relative; z-index: 10; width: 100%; max-width: 1400px; padding: 0 5%; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem;">
+                <div class="premium-badge"
+                    style="display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.5rem 1.2rem; background: rgba(255, 31, 56, 0.1); border: 1px solid rgba(255, 31, 56, 0.3); border-radius: 50px; backdrop-filter: blur(10px);">
+                    <div
+                        style="width: 8px; height: 8px; border-radius: 50%; background: var(--electric); animation: pulse 2s infinite;">
+                    </div>
+                    <span
+                        style="font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase;">BSV
+                        Blood Awareness Week Initiative</span>
+                </div>
+
+                <h1 class="hero-title" id="show-your-red-title"
+                    style="margin: 0; font-size: clamp(4rem, 12vw, 9rem); line-height: 0.9; text-transform: uppercase; letter-spacing: -0.02em; color: #fff; text-shadow: 0 0 40px rgba(255,31,56,0.5);">
+                    #ShowYourRed</h1>
+
+                <p class="hero-subtitle"
+                    style="font-size: clamp(1.2rem, 3vw, 1.8rem); line-height: 1.5; color: var(--text-muted); max-width: 600px; font-weight: 300; border-left: 2px solid var(--electric); padding-left: 1.5rem;"
+                    data-split>Every two seconds, someone needs blood. Join the movement.</p>
+
+                <div style="display: flex; gap: 1.5rem; margin-top: 2rem; align-items: center;">
+                    <a href="#about" class="nav-btn clip-button"
+                        style="font-size: 1.1rem; padding: 1rem 2.5rem; display: inline-flex; align-items: center; gap: 0.8rem;">
+                        Join the Movement <i data-lucide="arrow-right"></i>
+                    </a>
+
+                    <a href="#chart"
+                        style="color: var(--text-main); font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s; font-size: 0.9rem;"
+                        onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--text-main)'">
+                        <i data-lucide="grid"></i> Explore The Grid
+                    </a>
+                </div>
+
+                <div class="scroll-indicator"
+                    style="position: absolute; bottom: -10vh; left: 5%; display: flex; align-items: center; gap: 1rem; opacity: 0.6;">
+                    <span
+                        style="writing-mode: vertical-rl; text-orientation: mixed; font-family: var(--font-body); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;">Scroll</span>
+                    <div
+                        style="width: 1px; height: 60px; background: linear-gradient(to bottom, var(--electric), transparent);">
+                    </div>
+                </div>
+            </div>
+
+            <div id="particle-container"></div>
+        </section>
+
+        <!-- 2. Marquee Strip -->
+        <div class="marquee-wrapper"
+            style="border-top: 2px solid var(--electric); border-bottom: 2px solid var(--electric); background: var(--crimson); padding: 1.5rem 0; box-shadow: 0 0 30px rgba(255, 31, 56, 0.4);">
+            <div class="marquee">
+                <div class="marquee-content"
+                    style="font-family: var(--font-display); font-size: 4rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--black); -webkit-text-stroke: 1px rgba(0,0,0,0.5);">
+                    <span
+                        style="color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 20px rgba(255,255,255,0.5);">#ShowYourRed</span>
+                    <span>•</span>
+                    <span>BSV</span>
+                    <span>•</span>
+                    <span>Blood Awareness Week</span>
+                    <span>•</span>
+                    <span style="color: #fff; -webkit-text-stroke: 0;">Know Your Type</span>
+                    <span>•</span>
+                    <span>More about RH Mismatch</span>
+                    <span>•</span>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="marquee-content" aria-hidden="true"
+                    style="font-family: var(--font-display); font-size: 4rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--black); -webkit-text-stroke: 1px rgba(0,0,0,0.5);">
+                    <span
+                        style="color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 20px rgba(255,255,255,0.5);">#ShowYourRed</span>
+                    <span>•</span>
+                    <span>BSV</span>
+                    <span>•</span>
+                    <span>Blood Awareness Week</span>
+                    <span>•</span>
+                    <span style="color: #fff; -webkit-text-stroke: 0;">Know Your Type</span>
+                    <span>•</span>
+                    <span>More about RH Mismatch</span>
+                    <span>•</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Stats Bar -->
+        <section id="stats" class="stats-section"
+            style="padding: 6rem 5%; background: rgba(8, 5, 7, 0.95); position: relative;">
+            <div class="container"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <!-- Stat 1 -->
+                <div class="stat-card"
+                    style="background: rgba(18, 11, 15, 0.6); border: 1px solid rgba(255, 31, 56, 0.2); padding: 3rem 2rem; border-radius: 16px; backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 20px 40px rgba(255,31,56,0.1)'"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <i data-lucide="users"
+                        style="width: 32px; height: 32px; color: var(--gold); margin-bottom: 2rem; position: relative; z-index: 2;"></i>
+                    <div style="display: flex; align-items: baseline; gap: 0.5rem; position: relative; z-index: 2;">
+                        <span class="stat-number" data-target="38"
+                            style="font-family: var(--font-display); font-size: 5rem; line-height: 1; color: var(--text-main); text-shadow: 0 0 20px rgba(255,255,255,0.1);">0</span>
+                        <span
+                            style="font-family: var(--font-display); font-size: 2.5rem; color: var(--electric);">%</span>
+                    </div>
+                    <div class="stat-label"
+                        style="font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 1rem; position: relative; z-index: 2;">
+                        Eligible Population</div>
+                    <div
+                        style="position: absolute; right: -20px; bottom: -20px; font-family: var(--font-display); font-size: 10rem; color: rgba(255, 31, 56, 0.05); line-height: 1; pointer-events: none;">
+                        38</div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="stat-card"
+                    style="background: rgba(18, 11, 15, 0.6); border: 1px solid rgba(255, 31, 56, 0.2); padding: 3rem 2rem; border-radius: 16px; backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 20px 40px rgba(255,31,56,0.1)'"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <i data-lucide="activity"
+                        style="width: 32px; height: 32px; color: var(--electric); margin-bottom: 2rem; position: relative; z-index: 2;"></i>
+                    <div style="display: flex; align-items: baseline; gap: 0.5rem; position: relative; z-index: 2;">
+                        <span class="stat-number" data-target="43200"
+                            style="font-family: var(--font-display); font-size: 5rem; line-height: 1; color: var(--text-main); text-shadow: 0 0 20px rgba(255,255,255,0.1);">0</span>
+                        <span
+                            style="font-family: var(--font-display); font-size: 2.5rem; color: var(--electric);">+</span>
+                    </div>
+                    <div class="stat-label"
+                        style="font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 1rem; position: relative; z-index: 2;">
+                        Daily Transfusions</div>
+                    <div
+                        style="position: absolute; right: -20px; bottom: -20px; font-family: var(--font-display); font-size: 10rem; color: rgba(255, 31, 56, 0.05); line-height: 1; pointer-events: none;">
+                        43K</div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="stat-card"
+                    style="background: rgba(18, 11, 15, 0.6); border: 1px solid rgba(255, 31, 56, 0.2); padding: 3rem 2rem; border-radius: 16px; backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 20px 40px rgba(255,31,56,0.1)'"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <i data-lucide="heart-pulse"
+                        style="width: 32px; height: 32px; color: var(--crimson); margin-bottom: 2rem; position: relative; z-index: 2;"></i>
+                    <div style="display: flex; align-items: baseline; gap: 0.5rem; position: relative; z-index: 2;">
+                        <span class="stat-number" data-target="3"
+                            style="font-family: var(--font-display); font-size: 5rem; line-height: 1; color: var(--text-main); text-shadow: 0 0 20px rgba(255,255,255,0.1);">0</span>
+                    </div>
+                    <div class="stat-label"
+                        style="font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 1rem; position: relative; z-index: 2;">
+                        Lives Saved / Pint</div>
+                    <div
+                        style="position: absolute; right: -20px; bottom: -20px; font-family: var(--font-display); font-size: 10rem; color: rgba(255, 31, 56, 0.05); line-height: 1; pointer-events: none;">
+                        03</div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div class="stat-card"
+                    style="background: rgba(18, 11, 15, 0.6); border: 1px solid rgba(255, 31, 56, 0.2); padding: 3rem 2rem; border-radius: 16px; backdrop-filter: blur(10px); display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 20px 40px rgba(255,31,56,0.1)'"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                    <i data-lucide="building-2"
+                        style="width: 32px; height: 32px; color: var(--gold); margin-bottom: 2rem; position: relative; z-index: 2;"></i>
+                    <div style="display: flex; align-items: baseline; gap: 0.5rem; position: relative; z-index: 2;">
+                        <span class="stat-number" data-target="100"
+                            style="font-family: var(--font-display); font-size: 5rem; line-height: 1; color: var(--text-main); text-shadow: 0 0 20px rgba(255,255,255,0.1);">0</span>
+                        <span
+                            style="font-family: var(--font-display); font-size: 2.5rem; color: var(--electric);">+</span>
+                    </div>
+                    <div class="stat-label"
+                        style="font-family: var(--font-body); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 1rem; position: relative; z-index: 2;">
+                        Network Hospitals</div>
+                    <div
+                        style="position: absolute; right: -20px; bottom: -20px; font-family: var(--font-display); font-size: 10rem; color: rgba(255, 31, 56, 0.05); line-height: 1; pointer-events: none;">
+                        100</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. About BAW -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title"><span class="reveal-text">About Blood Awareness Week</span></h2>
+
+                <div class="about-grid">
+                    <div class="about-col-left">
+                        <div class="slide-block">
+                            <p class="large-body"
+                                style="font-size: 1.2rem; line-height: 1.8; color: var(--text-main); font-weight: 300;">
+                                BSV's commitment to getting the average consumer to be aware of their
+                                blood type so they can understand compatibility is the driving force behind this
+                                initiative.</p>
+                            <div class="editions-list" style="margin-top: 3rem;">
+                                <h3 style="color: var(--electric); letter-spacing: 0.1em; margin-bottom: 2rem;">Past
+                                    Editions Impact</h3>
+                                <ul
+                                    style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1.5rem;">
+                                    <li style="display: flex; align-items: center; gap: 1rem;"><i
+                                            data-lucide="check-circle" style="color: var(--gold);"></i> <strong>Edition
+                                            I:</strong> Over 10,000 Donors registered</li>
+                                    <li style="display: flex; align-items: center; gap: 1rem;"><i
+                                            data-lucide="check-circle" style="color: var(--gold);"></i> <strong>Edition
+                                            II:</strong> Expanded awareness significantly</li>
+                                    <li style="display: flex; align-items: center; gap: 1rem;"><i
+                                            data-lucide="check-circle" style="color: var(--gold);"></i> <strong>Edition
+                                            III:</strong> Nationwide hospital integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-col-right" style="position: relative;">
+                        <!-- Add a decorative graphic block -->
+                        <div class="glow-bg" style="width: 300px; height: 300px; left: 10%; top: 20%; z-index: -1;">
+                        </div>
+                        <div class="clip-card quote-block"
+                            style="background: rgba(18, 11, 15, 0.6); backdrop-filter: blur(10px); border-color: rgba(255, 31, 56, 0.3); padding: 3rem; margin-top: 4rem;">
+                            <i data-lucide="quote" class="quote-icon"
+                                style="color: var(--electric); width: 48px; height: 48px; margin-bottom: 2rem;"></i>
+                            <blockquote style="font-size: 1.5rem; line-height: 1.6; font-style: italic; color: #fff;">
+                                "Awareness is the first step to survival. Know your type, save a life."
+                            </blockquote>
+                            <cite
+                                style="display: block; margin-top: 2rem; font-family: var(--font-display); color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase;">-
+                                BSV Leadership</cite>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.1 Compatibility Checker -->
+        <section id="compatibility" class="section container">
+            <div class="glow-bg" style="right: -10%; top: 30%;"></div>
+
+            <h2 class="section-title" style="text-align: center; font-size: clamp(3rem, 8vw, 5rem);"><span
+                    class="reveal-text">WHO CAN YOU <span style="color: var(--crimson);">SAVE?</span></span></h2>
+            <p style="text-align: center; margin-bottom: 4rem; opacity: 0.8;" class="large-body">Select your blood type
+                to see your compatibility matrix.</p>
+
+            <div class="checker-container">
+                <div class="blood-grid" id="blood-grid">
+                    <!-- Buttons generated by JS -->
+                </div>
+
+                <div class="checker-results" id="checker-results">
+                    <!-- Results populated by JS -->
+                    <div class="clip-card empty-state">
+                        <p>Waiting for selection...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4.2 Compatibility Chart -->
+        <section id="chart" class="section container">
+            <h2 class="section-title" style="font-size: clamp(2.5rem, 6vw, 4rem);"><span class="reveal-text">THE <span
+                        style="color: var(--electric);">GRID</span></span></h2>
+            <p style="margin-bottom: 3rem; max-width: 600px; opacity: 0.8;" class="large-body">The complete
+                donor-recipient matrix. Rows represent the donor, columns represent the recipient.</p>
+
+            <div class="chart-wrapper">
+                <div class="chart-y-axis">DONOR</div>
+                <div class="chart-x-axis">RECIPIENT</div>
+
+                <div class="chart-grid" id="chart-grid">
+                    <!-- Grid generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Core Idea -->
+        <section id="core" class="core-section"
+            style="padding: 8rem 5%; position: relative; overflow: hidden; background: var(--bg-main);">
+            <div class="ambient-glow"
+                style="right: -20%; top: 20%; background: radial-gradient(circle, rgba(255,31,56,0.15) 0%, transparent 70%); width: 800px; height: 800px;">
+            </div>
+
+            <div class="container"
+                style="position: relative; z-index: 10; display: flex; flex-direction: column; gap: 4rem;">
+
+                <!-- Premium Header Block -->
+                <div
+                    style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; max-width: 800px; margin: 0 auto;">
+                    <div class="premium-badge"
+                        style="display: inline-flex; align-items: center; gap: 0.8rem; padding: 0.5rem 1.2rem; background: rgba(5, 5, 5, 0.4); border: 1px solid rgba(255, 31, 56, 0.2); border-radius: 50px; backdrop-filter: blur(10px);">
+                        <i data-lucide="crosshair" style="color: var(--gold); width: 14px; height: 14px;"></i>
+                        <span
+                            style="font-family: var(--font-body); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.15em; color: var(--text-muted); text-transform: uppercase;">The
+                            Core Philosophy</span>
+                    </div>
+
+                    <h2 class="section-title" style="margin: 0; font-size: clamp(3rem, 8vw, 6rem);"><span
+                            class="reveal-text">SHOW <span
+                                style="color: var(--crimson); text-shadow: 0 0 30px rgba(255,31,56,0.3);">YOUR
+                                RED</span></span></h2>
+
+                    <p class="large-body"
+                        style="font-size: 1.4rem; line-height: 1.6; color: var(--text-main); font-weight: 300;">
+                        The core idea behind ShowYourRed is that donating blood is a mark of <span
+                            style="color: var(--gold); font-weight: 700;">adulting</span> and <span
+                            style="color: var(--electric); font-weight: 700;">responsibility</span>.
+                    </p>
+                </div>
+
+                <!-- Premium Pillars Grid -->
+                <div class="core-layout"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+
+                    <!-- Pillar 01 -->
+                    <div class="pillar"
+                        style="background: rgba(18, 11, 15, 0.4); border: 1px solid rgba(255, 31, 56, 0.15); padding: 3rem; border-radius: 12px; backdrop-filter: blur(10px); position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;"
+                        onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(255, 31, 56, 0.5)';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 31, 56, 0.15)';">
+                        <!-- Huge Background Number -->
+                        <span
+                            style="position: absolute; top: 10%; right: -5%; font-family: var(--font-display); font-size: 14rem; line-height: 1; color: rgba(255,31,56,0.03); pointer-events: none; z-index: 1;">01</span>
+
+                        <div style="position: relative; z-index: 2;">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(255, 31, 56, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border: 1px solid rgba(255, 31, 56, 0.3);">
+                                <i data-lucide="shield-check"
+                                    style="color: var(--electric); width: 24px; height: 24px;"></i>
+                            </div>
+                            <h4
+                                style="font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 0.05em; color: #fff; margin-bottom: 1rem; text-transform: uppercase;">
+                                Responsibility</h4>
+                            <p
+                                style="font-family: var(--font-body); font-size: 1.1rem; color: var(--text-muted); line-height: 1.6;">
+                                Taking ownership of community health and recognizing the power of your contribution.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 02 -->
+                    <div class="pillar"
+                        style="background: rgba(18, 11, 15, 0.4); border: 1px solid rgba(255, 31, 56, 0.15); padding: 3rem; border-radius: 12px; backdrop-filter: blur(10px); position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;"
+                        onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(212, 175, 55, 0.5)';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 31, 56, 0.15)';">
+                        <!-- Huge Background Number -->
+                        <span
+                            style="position: absolute; top: 10%; right: -5%; font-family: var(--font-display); font-size: 14rem; line-height: 1; color: rgba(212,175,55,0.03); pointer-events: none; z-index: 1;">02</span>
+
+                        <div style="position: relative; z-index: 2;">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(212, 175, 55, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border: 1px solid rgba(212, 175, 55, 0.3);">
+                                <i data-lucide="zap" style="color: var(--gold); width: 24px; height: 24px;"></i>
+                            </div>
+                            <h4
+                                style="font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 0.05em; color: #fff; margin-bottom: 1rem; text-transform: uppercase;">
+                                Action</h4>
+                            <p
+                                style="font-family: var(--font-body); font-size: 1.1rem; color: var(--text-muted); line-height: 1.6;">
+                                Moving swiftly from general awareness to executing an actual life-saving donation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 03 -->
+                    <div class="pillar"
+                        style="background: rgba(18, 11, 15, 0.4); border: 1px solid rgba(255, 31, 56, 0.15); padding: 3rem; border-radius: 12px; backdrop-filter: blur(10px); position: relative; overflow: hidden; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s;"
+                        onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='rgba(255, 31, 56, 0.5)';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(255, 31, 56, 0.15)';">
+                        <!-- Huge Background Number -->
+                        <span
+                            style="position: absolute; top: 10%; right: -5%; font-family: var(--font-display); font-size: 14rem; line-height: 1; color: rgba(255,31,56,0.03); pointer-events: none; z-index: 1;">03</span>
+
+                        <div style="position: relative; z-index: 2;">
+                            <div
+                                style="width: 50px; height: 50px; background: rgba(255, 31, 56, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; border: 1px solid rgba(255, 31, 56, 0.3);">
+                                <i data-lucide="globe-2" style="color: var(--crimson); width: 24px; height: 24px;"></i>
+                            </div>
+                            <h4
+                                style="font-family: var(--font-display); font-size: 2.5rem; letter-spacing: 0.05em; color: #fff; margin-bottom: 1rem; text-transform: uppercase;">
+                                Impact</h4>
+                            <p
+                                style="font-family: var(--font-body); font-size: 1.1rem; color: var(--text-muted); line-height: 1.6;">
+                                Creating compounding, tangible, and immediate results across the nation.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Doctors' Speak -->
+        <section id="doctors" class="doctors-section">
+            <div class="container">
+                <h2 class="section-title"><span class="reveal-text">Doctors' Speak</span></h2>
+                <p class="section-desc">Insights from medical professionals across India hosted on YouTube.</p>
+
+                <div class="doctor-grid">
+                    <!-- Javascript will populate 6 cards here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Instagram Wall -->
+        <section id="social" class="social-section">
+            <div class="container">
+                <div class="influencer-banner clip-card hover-ripple">
+                    <div class="banner-content">
+                        <h3><i data-lucide="instagram"></i> Key Influencer Content</h3>
+                        <p>Showcasing the key collab posts driving the movement.</p>
+                    </div>
+                </div>
+
+                <div class="influencer-grid mt-4">
+                    <div class="influencer-post dummy-bg1 hover-rotate"></div>
+                    <div class="influencer-post dummy-bg2 hover-rotate"></div>
+                    <div class="influencer-post dummy-bg3 hover-rotate"></div>
+                </div>
+
+                <h3 class="subsection-title mt-5">#ShowYourRed Community Wall</h3>
+                <div class="ugc-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer"
+        style="padding: 6rem 5%; background: rgba(8, 5, 7, 0.95); border-top: 1px solid rgba(255, 31, 56, 0.2);">
+        <div class="container"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4rem; margin-bottom: 4rem;">
+            <div>
+                <div class="brand" style="margin-bottom: 1.5rem;">BSV</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 300px;">
+                    Driven by science to heal and cure. Committing to a world where nobody has to wait for blood in
+                    emergencies.
+                </p>
+                <div class="social-icons" style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="#" style="color: var(--electric); transition: color 0.3s;"><i
+                            data-lucide="twitter"></i></a>
+                    <a href="#" style="color: var(--electric); transition: color 0.3s;"><i
+                            data-lucide="instagram"></i></a>
+                    <a href="#" style="color: var(--electric); transition: color 0.3s;"><i
+                            data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4
+                    style="color: #fff; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; font-family: var(--font-display);">
+                    Quick Links</h4>
+                <div class="footer-links" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <a href="#about">About Initiative</a>
+                    <a href="#compatibility">Compatibility</a>
+                    <a href="#doctors">Insights</a>
+                    <a href="#social">Community</a>
+                </div>
+            </div>
+
+            <div>
+                <h4
+                    style="color: #fff; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.1em; font-size: 1rem; font-family: var(--font-display);">
+                    Newsletter</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Stay updated with Blood
+                    Awareness Week news.</p>
+                <div style="display: flex; gap: 0.5rem; position: relative; z-index: 10;">
+                    <input type="email" placeholder="Your email address"
+                        style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 31, 56, 0.3); padding: 0.8rem 1rem; color: #fff; width: 100%; outline: none; font-family: var(--font-body); font-size: 0.9rem;">
+                    <button class="nav-btn clip-button"
+                        style="padding: 0.8rem 1.5rem; border: none; cursor: none;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.05); flex-wrap: wrap; gap: 1rem;">
+            <div class="copyright">© 2026 BSV Blood Awareness Week. All rights reserved.</div>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#" style="color: var(--text-muted); font-size: 0.8rem; text-decoration: none;">Privacy
+                    Policy</a>
+                <a href="#" style="color: var(--text-muted); font-size: 0.8rem; text-decoration: none;">Terms of
+                    Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Doctors Modal -->
+    <div id="doctor-modal" class="modal-overlay">
+        <div class="modal-content clip-card">
+            <button class="modal-close" id="close-modal"><i data-lucide="x"></i></button>
+            <div class="modal-video-placeholder">
+                <i data-lucide="play-circle" style="width: 64px; height: 64px; color: var(--electric);"></i>
+                <p>YouTube Video Embed</p>
+            </div>
+            <div class="modal-details">
+                <h3 id="modal-doc-name">Dr. Name</h3>
+                <p class="practice-tag" id="modal-doc-practice">Practice Name</p>
+                <div class="clinic-address">
+                    <i data-lucide="map-pin"></i>
+                    <span id="modal-doc-address">Clinic Address, City</span>
+                </div>
+                <p id="modal-doc-blurb" class="doc-blurb">Blurb about the doctor...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
